@@ -1,0 +1,2 @@
+D:/SDS_projects/letz_go/android/app/.cxx/RelWithDebInfo/3j3n5j3f/arm64-v8a/CMakeFiles/edit_cache.dir
+D:/SDS_projects/letz_go/android/app/.cxx/RelWithDebInfo/3j3n5j3f/arm64-v8a/CMakeFiles/rebuild_cache.dir
