@@ -121,12 +121,12 @@ class _FilterEventsScreenState extends State<FilterEventsScreen> {
                 ),
                 const SizedBox(height: 20),
                 Container(
-                  height: size.height * 0.19,
+                  // height: size.height * 0.19,
                   decoration: const BoxDecoration(
                     color: Color(0xFFBDFFAB),
                     borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
                   ),
-                  padding: const EdgeInsets.symmetric(horizontal: 17),
+                  padding: const EdgeInsets.symmetric(horizontal: 17) + EdgeInsets.only(bottom: 8),
                   child: Column(
                     children: [
                       SizedBox(height: 2,),
@@ -225,17 +225,13 @@ class _FilterEventsScreenState extends State<FilterEventsScreen> {
                     children: [
                       const SizedBox(height: 12),
                       Row(children: [
-                        Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              subcat,
-                              style: GoogleFonts.sansita(
-                                  fontSize: size.width * 0.05,
-                                  color: Colors.green,
-                                  fontWeight: FontWeight.bold),
-                            ),
+                        Expanded(
+                          child: Text(
+                            subcat,
+                            style: GoogleFonts.sansita(
+                                fontSize: size.width * 0.05,
+                                color: Colors.green,
+                                fontWeight: FontWeight.bold),
                           ),
                         ),
                         const SizedBox(width: 8),

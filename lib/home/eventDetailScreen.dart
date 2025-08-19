@@ -492,7 +492,11 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
       color: Colors.white,
       child: Row(
         children: [
-          const Icon(Icons.arrow_back, color: Colors.green),
+          GestureDetector(
+              onTap: (){
+                Navigator.pop(context);
+              },
+              child: const Icon(Icons.arrow_back, color: Colors.green)),
           const SizedBox(width: 70),
           Text(
             'Event Details',

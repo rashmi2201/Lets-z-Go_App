@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:letz_go/home/categoriesScreen.dart';
 import 'package:letz_go/home/eventDetailScreen.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'myMixzHomeScreen.dart';
 
 class KeepersScreen extends StatefulWidget {
   const KeepersScreen({super.key});
@@ -12,22 +11,8 @@ class KeepersScreen extends StatefulWidget {
 }
 
 class _KeepersScreenState extends State<KeepersScreen> {
-  int _selectedIndex = 2;
   final ScrollController _scrollController = ScrollController();
 
-  void _onItemTapped(int index) {
-    if (index == _selectedIndex) return;
-    setState(() {
-      _selectedIndex = index;
-    });
-
-    if (index == 0) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => MyMixzHome()),
-      );
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,37 +21,6 @@ class _KeepersScreenState extends State<KeepersScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFA9F786),
-      bottomNavigationBar: Container(
-        padding: EdgeInsets.symmetric(vertical: height * 0.01),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black12,
-              blurRadius: 6,
-              offset: Offset(0, -1),
-            ),
-          ],
-        ),
-        child: BottomNavigationBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          currentIndex: _selectedIndex,
-          selectedItemColor: Colors.green,
-          unselectedItemColor: Colors.black,
-          onTap: _onItemTapped,
-          type: BottomNavigationBarType.fixed,
-          selectedFontSize: width * 0.03,
-          unselectedFontSize: width * 0.03,
-          items: [
-            _bottomItem('assets/home.png', 'My Mixz', 0, width),
-            _bottomItem('assets/buzz.png', 'The Buzz', 1, width),
-            _bottomItem('assets/heart.png', 'Keeperz', 2, width),
-            _bottomItem('assets/nounhistory.png', 'Flashbackz', 3, width),
-            _bottomItem('assets/messagesquare.png', 'Chat', 4, width),
-          ],
-        ),
-      ),
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.05),
         child: AppBar(
@@ -188,37 +142,6 @@ class _KeepersScreenState extends State<KeepersScreen> {
           ),
         ),
       ),
-    );
-  }
-
-  BottomNavigationBarItem _bottomItem(
-      String iconPath, String label, int index, double width) {
-    return BottomNavigationBarItem(
-      icon: GestureDetector(
-        onTap: () => _onItemTapped(index),
-        child: Column(
-          children: [
-            Image.asset(
-              iconPath,
-              height: width * 0.065,
-              color: _selectedIndex == index
-                  ? const Color(0xFF21A800)
-                  : Colors.black,
-            ),
-            SizedBox(height: width * 0.01),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: width * 0.03,
-                color: _selectedIndex == index
-                    ? const Color(0xFF21A800)
-                    : Colors.black,
-              ),
-            ),
-          ],
-        ),
-      ),
-      label: '',
     );
   }
 }

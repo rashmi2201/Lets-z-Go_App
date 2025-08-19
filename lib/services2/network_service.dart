@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:letz_go/model/categoryModel.dart';
 import 'package:letz_go/model/errorModel.dart';
-import 'package:letz_go/services/app_exception.dart';
 import 'package:http/http.dart' as http;
+import 'package:letz_go/services2/app_exception.dart';
 
 class NetworkServices 
 {
@@ -57,27 +57,27 @@ class NetworkServices
     }
     return responseJson;
   }
-
-  Future<List<CategoryItem>> getParentCategories() async {
-    try {
-      final response = await getResponse("categories/parents");
-
-      // Convert HTTP response body to JSON
-      final Map<String, dynamic> jsonData = jsonDecode(response.body);
-
-      // Check success flag
-      if (jsonData['success'] == true && jsonData['categories'] != null) {
-        List<CategoryItem> categories = (jsonData['categories'] as List)
-            .map((cat) => CategoryItem.fromJson(cat))
-            .toList();
-        return categories;
-      } else {
-        throw Exception(jsonData['message'] ?? "Failed to load categories");
-      }
-    } catch (e) {
-      rethrow; // Pass the error to the UI
-    }
-  }
+  //
+  // Future<List<CategoryItem>> getParentCategories() async {
+  //   try {
+  //     final response = await getResponse("categories/parents");
+  //
+  //     // Convert HTTP response body to JSON
+  //     final Map<String, dynamic> jsonData = jsonDecode(response.body);
+  //
+  //     // Check success flag
+  //     if (jsonData['success'] == true && jsonData['categories'] != null) {
+  //       List<CategoryItem> categories = (jsonData['categories'] as List)
+  //           .map((cat) => CategoryItem.fromJson(cat))
+  //           .toList();
+  //       return categories;
+  //     } else {
+  //       throw Exception(jsonData['message'] ?? "Failed to load categories");
+  //     }
+  //   } catch (e) {
+  //     rethrow; // Pass the error to the UI
+  //   }
+  // }
 
   Future postResponse(String endPoint, Map<String, dynamic>? jsonBody) async {
     dynamic responseJson;

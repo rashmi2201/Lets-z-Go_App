@@ -1,25 +1,16 @@
 import 'package:flutter/material.dart';
-
-import 'package:letz_go/onboarding/splash_screen.dart';
-
-import 'package:letz_go/providers/favouriteProvider.dart';
-import 'package:provider/provider.dart';
+import 'package:letz_go/app/app_view.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (_) => FavoritesProvider(),
-      child: MyApp(),
-    ),
-  );
+  runApp(const AppView());
 }
 
-class MyApp extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
-    );
-  }
-}
+// class MyApp extends StatelessWidget {
+//   @override
+//   Widget build(BuildContext context) {
+//     return MaterialApp(
+//       debugShowCheckedModeBanner: false,
+//       home: SplashScreen(),
+//     );
+//   }
+// }

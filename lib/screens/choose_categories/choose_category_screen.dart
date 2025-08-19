@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:letz_go/location/chooseLocationScreen.dart';
-import 'package:letz_go/model/categoryModel.dart';
-import 'package:letz_go/services/network_service.dart';
+import 'package:letz_go/screens/location/choose_location_screen.dart';
+import 'package:letz_go/screens/choose_categories/choose_categories_view_model.dart';
+import 'package:provider/provider.dart';
 
 class ChooseCategoriesScreen extends StatefulWidget {
   @override
@@ -10,32 +10,38 @@ class ChooseCategoriesScreen extends StatefulWidget {
 }
 
 class _ChooseCategoriesScreenState extends State<ChooseCategoriesScreen> {
-  final NetworkServices _networkServices = NetworkServices();
 
-  List<CategoryItem> categories = [];
+  // List<Categories> categories = [];
   Set<int> selectedIndexes = {};
-  bool isLoading = true;
+  // bool isLoading = false;
+
+  ChooseCategoriesViewModel? mViewModel;
 
   @override
   void initState() {
     super.initState();
-    _fetchCategories();
-  }
+    // _fetchCategories();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      mViewModel = Provider.of<ChooseCategoriesViewModel>(context,listen: false);
+      mViewModel?.init(context);
+    });
 
-  Future<void> _fetchCategories() async {
-    try {
-      final data = await _networkServices.getParentCategories();
-      setState(() {
-        categories = data;
-        isLoading = false;
-      });
-    } catch (e) {
-      debugPrint("Error fetching categories: $e");
-      setState(() {
-        isLoading = false;
-      });
-    }
   }
+  //
+  // Future<void> _fetchCategories() async {
+  //   try {
+  //     final data = await _networkServices.getParentCategories();
+  //     setState(() {
+  //       categories = data;
+  //       isLoading = false;
+  //     });
+  //   } catch (e) {
+  //     debugPrint("Error fetching categories: $e");
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //   }
+  // }
 
   void toggleSelection(int index) {
     setState(() {
@@ -56,7 +62,6 @@ class _ChooseCategoriesScreenState extends State<ChooseCategoriesScreen> {
     );
   }
 
-  /// Maps API category names to local asset images
   String getCategoryImage(String name) {
     final Map<String, String> categoryImages = {
       'Music & Nightlife': 'assets/musicnightlife.png',
@@ -76,6 +81,8 @@ class _ChooseCategoriesScreenState extends State<ChooseCategoriesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    mViewModel = Provider.of<ChooseCategoriesViewModel>(context);
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: const Color(0xFFA9F786),
       appBar: PreferredSize(
@@ -124,14 +131,14 @@ class _ChooseCategoriesScreenState extends State<ChooseCategoriesScreen> {
                 child: Container(
                   width: double.infinity,
                   decoration: const BoxDecoration(color: Colors.white),
-                  child: isLoading
+                  child: mViewModel?.isLoading == true
                       ? const Center(child: CircularProgressIndicator())
                       : Column(
                           children: [
                             Expanded(
                               child: GridView.builder(
                                 padding: const EdgeInsets.all(16),
-                                itemCount: categories.length,
+                                itemCount: mViewModel?.categories?.length ?? 0,
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,
@@ -140,15 +147,16 @@ class _ChooseCategoriesScreenState extends State<ChooseCategoriesScreen> {
                                   mainAxisSpacing: 18,
                                 ),
                                 itemBuilder: (context, index) {
-                                  final item = categories[index];
+                                  final item = mViewModel?.categories?[index];
                                   final isSelected =
                                       selectedIndexes.contains(index);
                                   return GestureDetector(
                                     onTap: () => toggleSelection(index),
                                     child: CategoryTile(
-                                      title: item.name,
-                                      imageUrl: getCategoryImage(item.name),
+                                      title: item?.name ?? "",
+                                      imageUrl: getCategoryImage(item?.name ?? ""),
                                       isSelected: isSelected,
+                                      fontSize: size.width * 0.04,
                                     ),
                                   );
                                 },
@@ -208,11 +216,13 @@ class CategoryTile extends StatelessWidget {
   final String title;
   final String imageUrl;
   final bool isSelected;
+  final double fontSize;
 
   const CategoryTile({
     required this.title,
     required this.imageUrl,
     required this.isSelected,
+    required this. fontSize,
   });
 
   @override
@@ -245,7 +255,7 @@ class CategoryTile extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
-                fontSize: 16,
+                fontSize: fontSize ?? 16,
                 color: isSelected ? Colors.white : Colors.black87,
                 fontWeight: FontWeight.w500,
               ),

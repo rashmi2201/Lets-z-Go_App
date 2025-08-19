@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:letz_go/views/auth/loginScreen.dart';
+import 'package:letz_go/screens/login/login_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 

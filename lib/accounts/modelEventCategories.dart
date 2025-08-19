@@ -56,6 +56,7 @@ class _ManageEventCategoriesState extends State<ManageEventCategories> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     final gradient = const LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
@@ -70,7 +71,7 @@ class _ManageEventCategoriesState extends State<ManageEventCategories> {
         title: Text(
           "Manage Event Categories",
           style: TextStyle(
-            fontSize: 24,
+            fontSize: size.width * 0.058,
             fontWeight: FontWeight.w400,
             color: primaryTitleColor,
           ),
@@ -110,7 +111,45 @@ class _ManageEventCategoriesState extends State<ManageEventCategories> {
               ),
             ),
           ),
-          const SizedBox(height: 42),
+          // const SizedBox(height: 42),
+          Container(
+            margin: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Color(0xFF70D752),
+                  Color(0xFF21A800),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.transparent,
+                shadowColor: Colors.transparent,
+                minimumSize: Size(double.infinity, 50),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              onPressed: () {
+                // Navigator.push(
+                //     context,
+                //     MaterialPageRoute(
+                //       builder: (context) => MyMixzHome(),
+                //     ));
+              },
+              child: Text(
+                'Manage',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
 
