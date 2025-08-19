@@ -1,100 +1,114 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:letz_go/views/auth/loginScreen.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:letz_go/screens/login/login_view_model.dart';
+import 'package:letz_go/screens/signup/create_account_screen.dart';
+import 'package:letz_go/views/auth/forgetPasswordScreen.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:http/http.dart' as http;
+import 'package:provider/provider.dart';
 
-class CreateAccountScreen extends StatefulWidget {
+class LoginScreen extends StatefulWidget {
   @override
-  State<CreateAccountScreen> createState() => _CreateAccountScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _CreateAccountScreenState extends State<CreateAccountScreen> {
+class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _passwordConfirmationController =
-      TextEditingController();
-  final TextEditingController _mobileController = TextEditingController();
 
   bool _isPasswordVisible = false;
-  bool _isConfirmPasswordVisible = false;
+  LoginViewModel? mViewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    mViewModel = Provider.of<LoginViewModel>(context, listen: false);
+    mViewModel?.init(context);
+  }
 
   void showCustomSnackbar(String message, {bool isError = true}) {
     final snackBar = SnackBar(
-      content: Text(
-        message,
-        style: TextStyle(color: Colors.white),
+      content: Row(
+        children: [
+          Icon(
+            isError ? Icons.error_outline : Icons.check_circle_outline,
+            color: Colors.white,
+            size: 24,
+          ),
+          SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                fontSize: 15,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
       ),
-      backgroundColor: isError ? Colors.red : Colors.green,
-      duration: Duration(seconds: 3),
+      backgroundColor: isError ? Color(0xFFD32F2F) : Color(0xFF388E3C),
       behavior: SnackBarBehavior.floating,
-      margin: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+      elevation: 14,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
       ),
-      elevation: 10,
+      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      duration: Duration(seconds: 2),
     );
 
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
-  Future<void> fetchApiData(String email, String password, String name,
-      String passwordConfirmation, String mobileNumber) async {
-    try {
-      final response = await http.post(
-        Uri.parse("https://letzgo.sdssoftltd.co.uk/api/register"),
-        headers: {
-          'Accept': 'application/json',
-        },
-        body: {
-          'name': name,
-          'email': email,
-          'password': password,
-          'password_confirmation': passwordConfirmation,
-          'mobile_number': mobileNumber,
-        },
-      );
+  // Future<void> fetchApiData(String email, String password) async {
+  //   try {
+  //     final response = await http.post(
+  //       Uri.parse("https://letzgo.sdssoftltd.co.uk/api/login"),
+  //       body: {'email': email, 'password': password},
+  //     );
+  //
+  //     print("Login button clicked");
+  //
+  //     if (response.statusCode == 200) {
+  //       final data = jsonDecode(response.body);
+  //       print('Login successful: $data');
+  //
+  //       if (data['success'] == true) {
+  //         showCustomSnackbar("Login successful!", isError: false);
+  //
+  //         Future.delayed(Duration(seconds: 2), () {
+  //           Navigator.push(
+  //             context,
+  //             MaterialPageRoute(builder: (context) => ChooseCategoriesScreen()),
+  //           );
+  //         });
+  //       } else {
+  //         showCustomSnackbar(data['message'] ?? "Login failed.");
+  //       }
+  //     } else {
+  //       print('Login failed with status: ${response.statusCode}');
+  //       print('Body: ${response.body}');
+  //       showCustomSnackbar("Id and Password is wrong.");
+  //     }
+  //   } catch (e) {
+  //     print('Error occurred: $e');
+  //     showCustomSnackbar("Something went wrong. Please check your internet.");
+  //   }
+  // }
 
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data['success'] == true) {
-          showCustomSnackbar("Account created successfully!", isError: false);
-          Future.delayed(Duration(seconds: 2), () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (_) => LoginScreen()),
-            );
-          });
-        } else {
-          showCustomSnackbar(data['message'] ?? "Registration failed.");
-        }
-      } else if (response.statusCode == 422) {
-        final data = jsonDecode(response.body);
-        if (data['errors'] != null) {
-          final firstError = data['errors'].entries.first.value.first;
-          showCustomSnackbar(firstError);
-        } else {
-          showCustomSnackbar("Invalid input data.");
-        }
-      } else {
-        showCustomSnackbar("Something went wrong. Please try again.");
-      }
-    } catch (e) {
-      showCustomSnackbar("Network error. Please try again.");
-    }
-  }
+
 
   @override
   Widget build(BuildContext context) {
+    mViewModel = Provider.of<LoginViewModel>(context, listen: false);
     return Scaffold(
       backgroundColor: Color(0xFFA9F786),
       body: Stack(
         children: [
           Column(
             children: [
-              SizedBox(height: 110),
+              SizedBox(height: 130),
               Expanded(
                 child: Container(
                   width: double.infinity,
@@ -107,9 +121,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        SizedBox(height: 60),
+                        SizedBox(height: 40),
                         Text(
-                          'Create Account',
+                          'Log In ',
                           style: GoogleFonts.sansita(
                             fontSize: 26,
                             fontWeight: FontWeight.bold,
@@ -118,23 +132,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         ),
                         SizedBox(height: 30),
                         _buildInputField(
-                          imagePath: 'assets/lastname.png',
-                          hintText: 'Full Name*',
-                          controller: _nameController,
-                        ),
-                        SizedBox(height: 16),
-                        _buildInputField(
                           imagePath: 'assets/mail.png',
                           hintText: 'Email Address*',
                           controller: _emailController,
-                        ),
-                        SizedBox(height: 16),
-                        _buildInputField(
-                          imagePath: 'assets/phone-number.png',
-                          hintText: 'Phone Number*',
-                          controller: _mobileController,
-                          inputType: TextInputType.number,
-                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                         ),
                         SizedBox(height: 16),
                         _buildInputField(
@@ -143,12 +143,26 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           isPassword: true,
                           controller: _passwordController,
                         ),
-                        SizedBox(height: 16),
-                        _buildInputField(
-                          imagePath: 'assets/lock.png',
-                          hintText: 'Confirm Password*',
-                          isPassword: true,
-                          controller: _passwordConfirmationController,
+                        SizedBox(height: 8),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ForgotPasswordScreen(),
+                              ),
+                            );
+                          },
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 8.0),
+                              child: Text(
+                                'Forgot Password*',
+                                style: TextStyle(color: Color(0xFF21A800)),
+                              ),
+                            ),
+                          ),
                         ),
                         SizedBox(height: 30),
                         Container(
@@ -157,10 +171,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
-                              colors: [
-                                Color(0xFF70D752),
-                                Color(0xFF21A800),
-                              ],
+                              colors: [Color(0xFF70D752), Color(0xFF21A800)],
                             ),
                             borderRadius: BorderRadius.circular(10),
                           ),
@@ -174,44 +185,31 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               ),
                             ),
                             onPressed: () {
-                              final name = _nameController.text.trim();
-                              final email = _emailController.text.trim();
-                              final mobile = _mobileController.text.trim();
-                              final password = _passwordController.text.trim();
-                              final confirmPassword =
-                                  _passwordConfirmationController.text.trim();
-
-                              if (name.isEmpty ||
-                                  email.isEmpty ||
-                                  mobile.isEmpty ||
-                                  password.isEmpty ||
-                                  confirmPassword.isEmpty) {
-                                showCustomSnackbar("Please fill all fields.");
+                              // ✅ FIXED VALIDATION
+                              final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+                              if (_emailController.text.isEmpty ||
+                                  _passwordController.text.isEmpty) {
+                                Fluttertoast.showToast(msg: "Email and Password are required");
+                                return;
+                              }
+                              if (!emailRegex.hasMatch(_emailController.text!)) {
+                                Fluttertoast.showToast(msg: 'Please enter a valid email address');
+                                return;
+                              }
+                              if(_passwordController.text.length < 6){
+                                Fluttertoast.showToast(msg: 'The password field must be at least 6 characters');
                                 return;
                               }
 
-                              if (!RegExp(r'^[0-9]+$').hasMatch(mobile)) {
-                                showCustomSnackbar(
-                                    "Mobile number must contain only digits.");
-                                return;
-                              }
-
-                              if (password != confirmPassword) {
-                                showCustomSnackbar("Passwords do not match.");
-                                return;
-                              }
-
-                              fetchApiData(
-                                email,
-                                password,
-                                name,
-                                confirmPassword,
-                                mobile,
+                              mViewModel?.onLoginTap(
+                                _emailController.text.trim(),
+                                _passwordController.text.trim(),
                               );
                             },
                             child: Text(
-                              'Create Account',
+                              'Log In',
                               style: TextStyle(
+                                fontWeight: FontWeight.bold,
                                 fontSize: 18,
                                 color: Colors.white,
                               ),
@@ -220,7 +218,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         ),
                         SizedBox(height: 20),
                         Text(
-                          'Or Sign In With',
+                          'Or Login With',
                           style: TextStyle(color: Colors.black, fontSize: 15),
                         ),
                         SizedBox(height: 16),
@@ -235,25 +233,20 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
-                              'Already Have An Account? ',
-                              style: TextStyle(color: Colors.black),
-                            ),
+                            Text('Don\'t Have An Account? ',
+                                style: TextStyle(color: Colors.black)),
                             GestureDetector(
                               onTap: () {
                                 Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => LoginScreen()),
-                                );
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          CreateAccountScreen(),
+                                    ));
                               },
-                              child: Text(
-                                'Log In',
-                                style: TextStyle(
-                                  color: Colors.green,
-                                ),
-                              ),
-                            )
+                              child: Text('Sign up',
+                                  style: TextStyle(color: Colors.green)),
+                            ),
                           ],
                         ),
                       ],
@@ -264,14 +257,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             ],
           ),
           Positioned(
-            top: 30,
+            top: 40,
             left: 0,
             right: 0,
-            child: Center(
-              child: Image.asset(
-                'assets/icon.png',
-                height: 150,
-              ),
+            child: Image.asset(
+              'assets/icon.png',
+              height: 140,
+              fit: BoxFit.contain,
             ),
           ),
         ],
@@ -284,20 +276,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     required String hintText,
     required TextEditingController controller,
     bool isPassword = false,
-    TextInputType inputType = TextInputType.text,
+    TextInputType keyboardType = TextInputType.text,
     List<TextInputFormatter>? inputFormatters,
   }) {
-    bool isMainPassword = controller == _passwordController;
-    bool isConfirmPassword = controller == _passwordConfirmationController;
-
     return TextField(
       controller: controller,
-      obscureText: isPassword
-          ? isMainPassword
-              ? !_isPasswordVisible
-              : !_isConfirmPasswordVisible
-          : false,
-      keyboardType: inputType,
+      obscureText: isPassword ? !_isPasswordVisible : false,
+      keyboardType: keyboardType,
       inputFormatters: inputFormatters,
       decoration: InputDecoration(
         hintStyle: TextStyle(color: Colors.grey),
@@ -314,20 +299,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         suffixIcon: isPassword
             ? IconButton(
                 icon: Icon(
-                  (isMainPassword
-                          ? _isPasswordVisible
-                          : _isConfirmPasswordVisible)
+                  _isPasswordVisible
                       ? Icons.visibility
                       : Icons.visibility_off_outlined,
                   color: Color(0xFF21A800),
                 ),
                 onPressed: () {
                   setState(() {
-                    if (isMainPassword) {
-                      _isPasswordVisible = !_isPasswordVisible;
-                    } else if (isConfirmPassword) {
-                      _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
-                    }
+                    _isPasswordVisible = !_isPasswordVisible;
                   });
                 },
               )

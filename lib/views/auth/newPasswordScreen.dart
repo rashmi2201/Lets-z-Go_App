@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:letz_go/location/chooseCategoryScreen.dart';
+import 'package:letz_go/screens/choose_categories/choose_category_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class NewPasswordScreen extends StatefulWidget {

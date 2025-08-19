@@ -306,6 +306,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -360,7 +361,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                     builder: (_) => const WannaGoScreen()),
                               );
                             },
-                            child: buildStatCard("02", "Wanna Go?", width: 180),
+                            child: buildStatCard("02", "Wanna Go?", width: size.width / 2 - 20),
                           ),
                           const SizedBox(width: 10),
                           GestureDetector(
@@ -373,7 +374,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                               );
                             },
                             child: buildStatCard("12", "Event Attended",
-                                width: 180),
+                                width: size.width / 2 - 20),
                           ),
                         ],
                       ),
